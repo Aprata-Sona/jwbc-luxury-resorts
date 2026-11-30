@@ -201,7 +201,6 @@ export function HeroSection({
               <option value="chikmagalur">VIBE MUNNAR</option>
               <option value="bandipur">WILD PLANET JUNGLE RESORT</option>
               <option value="kabini">DUNE ECOVILLAGE &amp; SPA</option>
-              <option value="havelock">Barefoot at Havelock</option>
             </select>
           </div>
 

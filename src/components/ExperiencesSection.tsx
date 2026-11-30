@@ -51,7 +51,6 @@ export function ExperiencesSection({ onAddExperienceToStay }: ExperiencesSection
                 { id: 'chikmagalur', label: 'VIBE MUNNAR' },
                 { id: 'bandipur', label: 'WILD PLANET' },
                 { id: 'kabini', label: 'DUNE' },
-                { id: 'havelock', label: 'Havelock' },
               ] as const
             ).map((tab) => {
               const active = filter === tab.id;

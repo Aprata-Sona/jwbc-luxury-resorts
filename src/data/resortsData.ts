@@ -9,7 +9,7 @@ export interface VillaTier {
 }
 
 export interface Sanctuary {
-  id: 'chikmagalur' | 'bandipur' | 'kabini' | 'havelock';
+  id: 'chikmagalur' | 'bandipur' | 'kabini';
   name: string;
   shortTitle: string;
   inspiredBy: string;
@@ -27,7 +27,7 @@ export interface Sanctuary {
 
 export interface ExperienceItem {
   id: string;
-  sanctuaryId: 'chikmagalur' | 'bandipur' | 'kabini' | 'havelock';
+  sanctuaryId: 'chikmagalur' | 'bandipur' | 'kabini';
   sanctuaryLabel: string;
   title: string;
   duration: string;
@@ -106,15 +106,6 @@ export const HERO_SLIDES = [
     subcopy:
       'Private riverfront decks overlooking golden backwaters, morning mist, and ancient elephant corridors.',
     image: sanctuaryImage('serai_kabini_waterfront_1795687016799.jpg'),
-  },
-  {
-    id: 'havelock' as const,
-    label: 'Havelock',
-    kicker: 'Inspired by the Andamans · Radhanagar Beach',
-    headline: 'Barefoot Eco-Luxury Where Rainforest Meets Reef',
-    subcopy:
-      'Handcrafted timber-and-thatch villas tucked inside coastal Andaman rainforest steps from white coral sands.',
-    image: sanctuaryImage('serai_havelock_andamans_1795687250840.jpg'),
   },
 ];
 
@@ -263,54 +254,6 @@ export const SANCTUARIES: Sanctuary[] = [
       },
     ],
   },
-  {
-    id: 'havelock',
-    name: 'Barefoot at Havelock',
-    shortTitle: 'Havelock',
-    inspiredBy: 'Inspired by the Andamans',
-    region: 'Andaman Islands · Swaraj Dweep',
-    terrain: 'Radhanagar Coastal Rainforest',
-    elevationOrSetting: 'White Coral Shoreline',
-    tagline: 'Eco-luxury thatch cottages beside pristine Andaman waters',
-    narrative:
-      'Hidden beneath towering Andaman mahua and padauk rainforest canopy just steps from Radhanagar Beach, Barefoot at Havelock celebrates low-impact island living, vibrant coral reefs, and quiet coastal horizons.',
-    image: sanctuaryImage('serai_havelock_andamans_1795687250840.jpg'),
-    driveFromBengaluru: 'Flight to Port Blair + 90m Ferry',
-    coordinates: '11.9845° N, 92.9508° E',
-    eventsCapacity: 'Private Beachfront Pavilion (up to 40 guests)',
-    villas: [
-      {
-        id: 'hav-tent',
-        name: 'Nicobari Tented Cottage',
-        sizeSqFt: 720,
-        maxGuests: 2,
-        highlight: 'Hand-woven thatch roof & rainforest verandah',
-        description:
-          'Elevated timber-and-thatch island cottage designed for natural sea breeze ventilation beneath the canopy.',
-        ratePerNight: 19500,
-      },
-      {
-        id: 'hav-villa',
-        name: 'Andaman Villa',
-        sizeSqFt: 1120,
-        maxGuests: 3,
-        highlight: 'Open-air courtyard shower & private deck',
-        description:
-          'Spacious hardwood island villa featuring local cane craftsmanship and direct rainforest trail access to the beach.',
-        ratePerNight: 26500,
-      },
-      {
-        id: 'hav-duplex',
-        name: 'The Duplex Lagoon Suite',
-        sizeSqFt: 1680,
-        maxGuests: 4,
-        highlight: 'Two-level coastal pavilion & stargazing loft',
-        description:
-          'Designed for families and diving retreats with separate lounge quarters and bespoke island dining.',
-        ratePerNight: 36500,
-      },
-    ],
-  },
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [
@@ -355,20 +298,6 @@ export const EXPERIENCES: ExperienceItem[] = [
       'As afternoon heat softens, board a traditional round coracle piloted by local river boatmen. Spot river otters, ospreys, and herds of spotted deer drinking along the golden mudflats.',
     inclusions: ['Certified river boatman', 'Binoculars & birding checklist', 'Sundowner artisanal tea'],
     addonPrice: 3400,
-  },
-  {
-    id: 'exp-havelock-reef',
-    sanctuaryId: 'havelock',
-    sanctuaryLabel: 'Havelock',
-    title: 'Coral Reef Kayak & Rainforest Walk',
-    duration: '3 Hours',
-    bestTime: '06:30 AM',
-    summary:
-      'Paddle calm turquoise lagoons beside Radhanagar Beach and explore endemic Andaman birdlife with our marine naturalist.',
-    details:
-      'Begin at low tide exploring living hard-coral shelves by sea kayak before walking the shaded coastal ridge where Andaman woodpeckers and white-bellied sea eagles nest.',
-    inclusions: ['Marine naturalist & safety gear', 'Tandem sea kayaks & snorkel kits', 'Fresh coconut & coastal breakfast'],
-    addonPrice: 4100,
   },
 ];
 

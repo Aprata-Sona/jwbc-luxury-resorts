@@ -43,12 +43,12 @@ export function SanctuariesSection({ onSelectVillaToBook }: SanctuariesSectionPr
             Our Resorts Across Distinct Landscapes
           </h2>
           <p className="mt-4 text-[#554E45] text-base leading-relaxed">
-            Each property is sculpted by its geography—shade-grown coffee estates, dry deciduous tiger reserves, tranquil river backwaters, and Andaman coral shores.
+            Each property is sculpted by its geography—shade-grown coffee estates, dry deciduous tiger reserves, and tranquil river backwaters.
           </p>
         </motion.div>
 
-        {/* Signature 4-Card "Discover" Portfolio Grid with Curtain Image Reveal & Card Lift */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pb-16 border-b border-[#E5E0D6]">
+        {/* Signature 3-Card "Discover" Portfolio Grid with Curtain Image Reveal & Card Lift */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pb-16 border-b border-[#E5E0D6]">
           {SANCTUARIES.map((resort, idx) => {
             const isActive = resort.id === selectedId;
             return (

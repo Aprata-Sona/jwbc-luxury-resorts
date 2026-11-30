@@ -52,7 +52,7 @@ export function Footer({ onOpenReservation }: FooterProps) {
               />
             </a>
             <p className="mt-4 text-sm text-[#B8B0A2] leading-relaxed max-w-sm">
-              A Sunil Fernandes Initiative — Adventure Top-Notch. Slow luxury wilderness camps across coffee highlands, Nilgiri jungles, Kabini backwaters, and Andaman shores.
+              A Sunil Fernandes Initiative — Adventure Top-Notch. Slow luxury wilderness camps across coffee highlands, Nilgiri jungles, and Kabini backwaters.
             </p>
             <motion.button
               type="button"
@@ -84,11 +84,6 @@ export function Footer({ onOpenReservation }: FooterProps) {
               <li>
                 <a href="#sanctuaries" className="hover:text-white transition-colors">
                   DUNE ECOVILLAGE &amp; SPA
-                </a>
-              </li>
-              <li>
-                <a href="#sanctuaries" className="hover:text-white transition-colors">
-                  Barefoot at Havelock
                 </a>
               </li>
               <li>
