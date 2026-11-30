@@ -1,0 +1,6 @@
+{
+  "name": "JWBC — Jungle Walks Base Camp",
+  "description": "Slow luxury wilderness camps and retreats across Chikmagalur coffee estates, Bandipur jungles, Kabini backwaters, and Havelock — A Sunil Fernandes Initiative.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
