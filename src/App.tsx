@@ -1,112 +1,80 @@
-import { useState } from 'react';
-import { MotionConfig } from 'motion/react';
-import { Navbar } from './components/Navbar';
-import { BookingQuery, HeroSection } from './components/HeroSection';
-import { SanctuariesSection } from './components/SanctuariesSection';
-import { ExperiencesSection } from './components/ExperiencesSection';
-import { WellnessDiningSection } from './components/WellnessDiningSection';
-import { EventsSection } from './components/EventsSection';
-import { OffersAndProofSection } from './components/OffersAndProofSection';
-import { ReservationModal } from './components/ReservationModal';
-import { Footer } from './components/Footer';
-import {
-  ExperienceItem,
-  Sanctuary,
-  SeasonalOffer,
-  SpaRitual,
-} from './data/resortsData';
+import { ArrowUpRight } from 'lucide-react';
+import { HERO_SLIDES } from './data/resortsData';
+import { ResilientImage } from './components/ResilientImage';
 
-function getDefaultDates() {
-  const checkInDate = new Date();
-  checkInDate.setDate(checkInDate.getDate() + 14);
-  const checkOutDate = new Date(checkInDate);
-  checkOutDate.setDate(checkOutDate.getDate() + 2);
-
-  const toISO = (d: Date) => d.toISOString().split('T')[0];
-  return { checkIn: toISO(checkInDate), checkOut: toISO(checkOutDate) };
-}
+const DESTINATIONS = [
+  {
+    ...HERO_SLIDES[1],
+    href: `${import.meta.env.BASE_URL}wild-planet.html`,
+    description: 'A wilderness retreat at the edge of the Nilgiri forests.',
+  },
+  {
+    ...HERO_SLIDES[0],
+    href: `${import.meta.env.BASE_URL}vibe-munnar.html`,
+    description: 'A mountain escape surrounded by the Western Ghats.',
+  },
+  {
+    ...HERO_SLIDES[2],
+    href: `${import.meta.env.BASE_URL}dune.html`,
+    description: 'A quiet waterfront stay inspired by the natural landscape.',
+  },
+];
 
 export default function App() {
-  const defaults = getDefaultDates();
-
-  const [bookingQuery, setBookingQuery] = useState<BookingQuery>({
-    sanctuaryId: 'chikmagalur',
-    checkIn: defaults.checkIn,
-    checkOut: defaults.checkOut,
-    guests: 2,
-    promoCode: '',
-  });
-
-  const [reservationOpen, setReservationOpen] = useState(false);
-  const [preselectedVillaId, setPreselectedVillaId] = useState<string | undefined>(undefined);
-  const [preselectedOffer, setPreselectedOffer] = useState<SeasonalOffer | null>(null);
-  const [preselectedExperience, setPreselectedExperience] = useState<ExperienceItem | null>(null);
-  const [preselectedSpaRitual, setPreselectedSpaRitual] = useState<SpaRitual | null>(null);
-
-  const openReservationModal = () => {
-    setReservationOpen(true);
-  };
-
-  const handleSelectVilla = (sanctuaryId: Sanctuary['id'], villaId: string) => {
-    setBookingQuery((prev) => ({ ...prev, sanctuaryId }));
-    setPreselectedVillaId(villaId);
-    setReservationOpen(true);
-  };
-
-  const handleAddExperience = (experience: ExperienceItem) => {
-    setBookingQuery((prev) => ({ ...prev, sanctuaryId: experience.sanctuaryId }));
-    setPreselectedVillaId(undefined);
-    setPreselectedExperience(experience);
-    setReservationOpen(true);
-  };
-
-  const handleReserveSpaRitual = (ritual: SpaRitual) => {
-    setPreselectedSpaRitual(ritual);
-    setReservationOpen(true);
-  };
-
-  const handleApplyOffer = (offer: SeasonalOffer) => {
-    setPreselectedOffer(offer);
-    setBookingQuery((prev) => ({ ...prev, promoCode: offer.code }));
-    setReservationOpen(true);
-  };
-
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-white text-[#1C1B18]">
-        <Navbar onOpenReservation={openReservationModal} />
+    <main className="min-h-screen bg-[#F8F6F1] text-[#1C1B18]">
+      <section className="px-6 pt-20 pb-12 text-center sm:pt-28 sm:pb-16">
+        <p className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-[#8C653E]">
+          JWBC · Jungle Walks Base Camp
+        </p>
+        <h1 className="font-serif text-4xl font-normal leading-tight sm:text-6xl">
+          Find your next sanctuary
+        </h1>
+        <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#554E45] sm:text-base">
+          Three distinct escapes, each shaped by the landscapes that surround it.
+        </p>
+      </section>
 
-        <main className="flex-1">
-          <HeroSection
-            bookingQuery={bookingQuery}
-            onChangeBookingQuery={setBookingQuery}
-            onCheckAvailability={() => openReservationModal()}
-          />
-
-          <SanctuariesSection onSelectVillaToBook={handleSelectVilla} />
-
-          <ExperiencesSection onAddExperienceToStay={handleAddExperience} />
-
-          <WellnessDiningSection onReserveSpaRitual={handleReserveSpaRitual} />
-
-          <EventsSection />
-
-          <OffersAndProofSection onApplyOffer={handleApplyOffer} />
-        </main>
-
-        <Footer onOpenReservation={openReservationModal} />
-
-        <ReservationModal
-          isOpen={reservationOpen}
-          onClose={() => setReservationOpen(false)}
-          bookingQuery={bookingQuery}
-          onChangeBookingQuery={setBookingQuery}
-          initialVillaId={preselectedVillaId}
-          initialOffer={preselectedOffer}
-          initialExperience={preselectedExperience}
-          initialSpaRitual={preselectedSpaRitual}
-        />
-      </div>
-    </MotionConfig>
+      <section
+        aria-label="Explore our resorts"
+        className="mx-auto grid max-w-[1360px] grid-cols-1 gap-5 px-6 pb-16 sm:grid-cols-2 lg:grid-cols-3 lg:px-10 lg:pb-24"
+      >
+        {DESTINATIONS.map((destination) => (
+          <a
+            key={destination.id}
+            href={destination.href}
+            className="group relative block aspect-[4/5] overflow-hidden bg-[#EAE3D5] focus-visible:outline-offset-4"
+          >
+            <ResilientImage
+              src={destination.image}
+              alt={`${destination.label} resort`}
+              fallbackTitle={destination.label}
+              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"
+            />
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white sm:p-8">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-[0.16em] text-white/80">
+                  {destination.kicker}
+                </p>
+                <h2 className="mt-2 font-serif text-3xl font-normal sm:text-4xl">
+                  {destination.label}
+                </h2>
+                <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/85">
+                  {destination.description}
+                </p>
+              </div>
+              <ArrowUpRight
+                className="mb-1 h-5 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
+                aria-hidden="true"
+              />
+            </div>
+          </a>
+        ))}
+      </section>
+    </main>
   );
 }
